@@ -1,0 +1,83 @@
+/* Pastille HACCP — design tokens v0.1 (20/12/2026)
+   Contrastes vérifiés (WCAG 2.x) : voir brand/README.md */
+
+:root {
+  /* Couleurs de marque */
+  --pa-color-primary: #1F4D3A;        /* sauge foncé : boutons, titres, logo */
+  --pa-color-primary-pressed: #163828;
+  --pa-color-primary-soft: #2C6550;   /* surfaces sur fond primaire */
+  --pa-color-accent: #FF6B35;         /* tomate : accents uniquement, jamais sous du texte blanc */
+  --pa-color-bg: #FFF8EE;             /* crème : fond d'application */
+  --pa-color-surface: #FFFFFF;        /* cartes */
+  --pa-color-surface-muted: #F3EEE4;  /* tâches faites */
+  --pa-color-border: #E8DFD0;
+  --pa-color-border-strong: #D8CDBA;
+
+  /* Texte */
+  --pa-color-text: #1A1A1A;           /* 16.5:1 sur crème */
+  --pa-color-text-secondary: #3D3D3D; /* 10.3:1 */
+  --pa-color-text-muted: #5C5C5C;     /* 6.3:1 — plus clair interdit */
+  --pa-color-text-on-primary: #FFF8EE;/* 9.1:1 */
+
+  /* Statuts (pastilles + icônes, toujours avec un libellé en encre) */
+  --pa-color-ok: #22A06B;
+  --pa-color-todo: #F5A524;
+  --pa-color-alert: #E5484D;
+  --pa-color-cold: #3B9EFF;
+  --pa-color-alert-text: #B3261E;     /* 6.5:1 sur blanc */
+  --pa-color-alert-bg: #FCE8E8;
+  --pa-color-alert-title: #8C1D18;    /* 7.8:1 sur alert-bg */
+  --pa-color-todo-bg: #FDF1DC;
+  --pa-color-todo-text: #6B4A00;      /* 7.2:1 sur todo-bg */
+
+  /* Typographie */
+  --pa-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --pa-font-body: "Inter", system-ui, sans-serif;
+  --pa-font-size-xs: 12px;
+  --pa-font-size-sm: 13px;
+  --pa-font-size-md: 15px;
+  --pa-font-size-base: 17px;          /* corps en cuisine */
+  --pa-font-size-lg: 19px;
+  --pa-font-size-xl: 26px;
+  --pa-font-size-2xl: 34px;
+  --pa-font-size-value: 76px;         /* valeur de température */
+  --pa-line-height-tight: 1.1;
+  --pa-line-height-body: 1.45;
+
+  /* Espacements (base 4) */
+  --pa-space-1: 4px;
+  --pa-space-2: 8px;
+  --pa-space-3: 12px;
+  --pa-space-4: 16px;
+  --pa-space-5: 20px;
+  --pa-space-6: 24px;
+  --pa-space-8: 32px;
+
+  /* Rayons */
+  --pa-radius-sm: 10px;
+  --pa-radius-md: 16px;
+  --pa-radius-lg: 20px;
+  --pa-radius-pill: 999px;
+
+  /* Tailles tactiles */
+  --pa-touch-min: 56px;               /* cible minimale en cuisine */
+  --pa-touch-primary: 64px;           /* bouton principal */
+  --pa-status-dot: 30px;
+}
+
+/* Mode sombre — à valider en phase 2 (contrastes à recalculer) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pa-color-bg: #121A16;
+    --pa-color-surface: #1B2621;
+    --pa-color-surface-muted: #16201B;
+    --pa-color-border: #2A3A32;
+    --pa-color-border-strong: #3A4C43;
+    --pa-color-text: #F4EFE6;
+    --pa-color-text-secondary: #D3CCBF;
+    --pa-color-text-muted: #A9A296;
+    --pa-color-primary: #7FC4A3;
+    --pa-color-primary-pressed: #6AB592;
+    --pa-color-text-on-primary: #0E1A14;
+  }
+}

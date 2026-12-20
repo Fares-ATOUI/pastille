@@ -1,0 +1,11 @@
+@import '@pastille/tokens/src/tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--pa-color-bg);
+  color: var(--pa-color-text);
+  font-family: var(--pa-font-body);
+}
