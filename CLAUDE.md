@@ -52,8 +52,8 @@ Application HACCP mobile (iOS, Android) en React Native + Expo, et console web g
 ```
 pnpm lint        # ESLint + Prettier, tout le monorepo
 pnpm typecheck   # tsc --noEmit, tout le monorepo
-pnpm test        # Vitest (domain, schemas) + tests SQL (supabase, PGlite)
-pnpm build       # build de la console + export web Expo
+pnpm test        # Vitest (domain, schemas, local-db sur SQLite) + tests SQL (supabase, PGlite)
+pnpm build       # build de la console + paquet JS Android (Hermes) de l'app
 pnpm check       # les quatre à la suite
 ```
 
@@ -66,6 +66,9 @@ Après chaque tâche : `lint`, `typecheck`, `test`, `build`. Une fonctionnalité
 - Ne jamais créer ni modifier `ios/` et `android/` à la main (génération continue).
 
 ## Base de données
+
+- Projet Supabase de staging : `pastille-staging` (réf. `qmsrnvypzpylkpkovnju`, région eu-west-3 Paris). Chaque migration du dépôt y est appliquée telle quelle, puis l'analyse de sécurité Supabase est relancée.
+- Base locale de l'appareil : `packages/local-db` (migrations numérotées par `PRAGMA user_version`, jamais modifiées une fois publiées).
 
 - Une migration = un fichier daté dans `supabase/migrations/`, jamais modifié une fois poussé en production.
 - Chaque migration est testée par `supabase/tests/migrations.test.mjs` (ajout seul, RLS, audit).

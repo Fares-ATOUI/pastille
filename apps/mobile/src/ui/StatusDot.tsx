@@ -1,25 +1,30 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, touch } from '@pastille/tokens';
-import type { TaskState } from '@/features/today/demoTasks';
+import { useTranslation } from 'react-i18next';
+import { colors, fonts, touch } from '@pastille/tokens';
+import type { TodayStatus } from '@pastille/local-db';
 
-const fill: Record<TaskState, string> = { done: colors.ok, todo: colors.todo, alert: colors.alert };
-const glyph: Record<TaskState, string> = { done: '✓', todo: '…', alert: '!' };
-const glyphColor: Record<TaskState, string> = {
+const fill: Record<TodayStatus, string> = {
+  done: colors.ok,
+  todo: colors.todo,
+  alert: colors.alert,
+};
+const glyph: Record<TodayStatus, string> = { done: '✓', todo: '…', alert: '!' };
+const glyphColor: Record<TodayStatus, string> = {
   done: '#FFFFFF',
   todo: colors.text,
   alert: '#FFFFFF',
 };
-const label: Record<TaskState, string> = { done: 'Fait', todo: 'À faire', alert: 'Hors seuil' };
 
-/** Pastille de statut : couleur + symbole, jamais la couleur seule. */
-export function StatusDot({ state }: { state: TaskState }) {
+/** Pastille de statut : couleur + symbole + libellé pour le lecteur d'écran, jamais la couleur seule. */
+export function StatusDot({ status }: { status: TodayStatus }) {
+  const { t } = useTranslation();
   return (
     <View
       accessible
-      accessibilityLabel={label[state]}
-      style={[styles.dot, { backgroundColor: fill[state] }]}
+      accessibilityLabel={t(`status.${status}`)}
+      style={[styles.dot, { backgroundColor: fill[status] }]}
     >
-      <Text style={[styles.glyph, { color: glyphColor[state] }]}>{glyph[state]}</Text>
+      <Text style={[styles.glyph, { color: glyphColor[status] }]}>{glyph[status]}</Text>
     </View>
   );
 }
@@ -32,5 +37,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  glyph: { fontSize: 16, fontWeight: '700' },
+  glyph: { fontSize: 16, fontFamily: fonts.bodyBold },
 });

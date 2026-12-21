@@ -37,12 +37,12 @@ Statuts : ☐ à faire · ◐ en cours · ☑ fait · ⏸ bloqué
 ## Phase 3 — MVP ◐
 
 ### Socle
-- ◐ P3-00 Comptes — GitHub fait ; restent **(fondateur)** : Apple Developer, Google Play Console, Expo, Supabase (région UE)
+- ◐ P3-00 Comptes — GitHub, Expo et Supabase faits ; restent **(fondateur)** : Apple Developer, Google Play Console
 - ☑ P3-01 Initialiser le monorepo pnpm : apps/mobile (Expo), apps/console (React + Vite), packages/domain, schemas, tokens, i18n ; TS strict, ESLint/Prettier, tests, CI
 - ☐ P3-02 Premier build EAS (development) qui démarre sur un iPhone et un Android d'entrée de gamme ; mesure du démarrage à froid
-- ◐ P3-03 Design tokens TS + CSS faits, pastille de statut faite ; restent i18n (i18next), polices, autres composants
-- ◐ P3-04 Migration initiale (structure, règles, relevés, NC, audit) + RLS + tests d'isolation sur Postgres embarqué ; reste : projet Supabase staging (fondateur)
-- ☐ P3-05 Seed de démonstration « Café des Pins »
+- ☑ P3-03 Design tokens, i18n (i18next, fr), polices (Inter, Bricolage Grotesque), composants de base (pastille, bandeau, retour)
+- ☑ P3-04 Staging Supabase (Paris) avec migrations initiale et de durcissement, RLS, tests d'isolation ; analyse de sécurité propre (une alerte acceptée, ADR-014)
+- ◐ P3-05 Démo « Café des Pins » sur l'appareil (règles brouillon signalées) ; reste : démo côté serveur
 - ☐ P3-06 Référentiel réglementaire : table, chargement, cache local, bandeau « non validé »
 
 ### Comptes et équipe
@@ -53,16 +53,16 @@ Statuts : ☐ à faire · ◐ en cours · ☑ fait · ⏸ bloqué
 - ☐ P3-14 Équipements et seuils (US-04)
 
 ### Hors ligne
-- ☐ P3-20 Base locale SQLite (Drizzle) + outbox transactionnelle
-- ☐ P3-21 Service de synchronisation (envoi idempotent, réception incrémentale)
+- ☑ P3-20 Base locale SQLite (Drizzle) + file d'envoi transactionnelle, ajout seul garanti par déclencheurs
+- ◐ P3-21 Moteur d'envoi testé (ordre, arrêt à la première erreur, reprise) ; restent : transport Supabase (après P3-10/P3-12) et réception incrémentale
 - ☐ P3-22 File photos avec reprise
 - ☐ P3-23 Indicateur d'état de synchro
 - ☐ P3-24 Test « appli tuée pendant l'envoi » (aucune perte, aucun doublon)
 
 ### Modules
 - ☐ P3-30 Modèles de tâches + occurrences du jour + écran Aujourd'hui (US-12)
-- ☐ P3-31 Relevé de température + conformité (US-10)
-- ☐ P3-32 Non-conformités + actions correctives (US-11, US-31)
+- ☑ P3-31 Relevé de température + conformité (US-10) — écran Aujourd'hui, pavé numérique, verdict par règle
+- ◐ P3-32 Hors seuil → non-conformité automatique → action corrective (US-11) ; reste : liste des NC (US-31)
 - ☐ P3-33 Réceptions (US-20)
 - ☐ P3-34 Photo d'étiquette (US-21) — sans lecture auto
 - ☐ P3-35 Spike lecture d'étiquettes sur appareil (ADR-007), 50 étiquettes réelles

@@ -93,3 +93,16 @@ Statuts : **proposée** · **acceptée** · **remplacée**
   - Impression Brother et lecture d'étiquettes : modules natifs (Expo Modules) si les bibliothèques existantes ne suffisent pas.
   - Comptes à ouvrir par le fondateur : Apple Developer, Google Play Console, Expo (EAS), GitHub, Supabase.
   - ADR-002 et ADR-010 sont remplacées ; ADR-005 (ajout seul + file d'envoi) et ADR-006 (appareil + PIN) restent valables.
+
+## ADR-013 — Base locale : migrations SQL écrites à la main, logique dans un paquet testable
+
+- **Statut :** acceptée (21/12/2026)
+- **Décision :** la base SQLite de l'appareil est décrite par un schéma Drizzle et créée par des migrations SQL numérotées (`PRAGMA user_version`) dans `packages/local-db`, sans outil de génération. Les écritures métier (relevé, non-conformité, action, file d'envoi) vivent dans ce paquet et sont testées sous Node avec better-sqlite3 ; l'app branche le pilote expo-sqlite.
+- **Pourquoi :** pas d'étape de génération ni de chargement de fichiers .sql dans le bundle mobile ; la logique hors ligne critique est testée sans téléphone.
+- **Conséquence :** le schéma Drizzle et le SQL des migrations doivent rester alignés (vérifié par les tests).
+
+## ADR-014 — Fonction RLS `can_access_establishment` appelable par les utilisateurs connectés
+
+- **Statut :** acceptée (21/12/2026)
+- **Contexte :** l'analyse de sécurité Supabase signale cette fonction SECURITY DEFINER comme appelable via l'API par un utilisateur connecté.
+- **Décision :** on l'accepte : les politiques RLS en ont besoin, elle ne renvoie qu'un booléen sur les droits de l'appelant lui-même. Elle reste fermée aux visiteurs anonymes.

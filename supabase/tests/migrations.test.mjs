@@ -11,7 +11,11 @@ const migrations = readdirSync(dir)
 const db = new PGlite();
 // Stub minimal du schéma auth de Supabase
 await db.exec(`create schema auth; create table auth.users(id uuid primary key);
-create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.sub', true),'')::uuid $$;`);
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.sub', true),'')::uuid $$;
+create role anon; create role authenticated;
+grant usage on schema public, auth to anon, authenticated;
+grant execute on all functions in schema auth to anon, authenticated;
+alter default privileges in schema public grant all on tables to anon, authenticated;`);
 for (const m of migrations) {
   try {
     await db.exec(readFileSync(join(dir, m), 'utf8'));
@@ -106,7 +110,7 @@ await db.exec(
   `create role app_role; grant usage on schema public, auth to app_role; grant select, insert on all tables in schema public to app_role; grant execute on all functions in schema auth to app_role;`,
 );
 const asUser = async (uid, sql) => {
-  await db.exec(`set role app_role; select set_config('request.jwt.sub','${uid}',false);`);
+  await db.exec(`set role authenticated; select set_config('request.jwt.sub','${uid}',false);`);
   try {
     return await db.query(sql);
   } finally {
@@ -120,6 +124,17 @@ await check('isolation : u1 voit son relevé', async () => {
 await check('isolation : u2 ne voit rien de e1', async () => {
   const r = await asUser(ids.u2, 'select count(*)::int n from temperature_reading');
   if (r.rows[0].n !== 0) throw new Error(`n=${r.rows[0].n}`);
+});
+await check("le hachage du PIN est illisible par l'API", async () => {
+  let refused = false;
+  try {
+    await asUser(ids.u1, 'select pin_hash from staff_member');
+  } catch {
+    refused = true;
+  }
+  if (!refused) throw new Error('pin_hash lisible');
+  const r = await asUser(ids.u1, 'select first_name from staff_member');
+  if (r.rows.length !== 1) throw new Error('prénom illisible');
 });
 await check('isolation : u2 ne peut pas écrire dans e1', async () => {
   let refused = false;

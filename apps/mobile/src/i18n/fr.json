@@ -1,0 +1,50 @@
+{
+  "common": {
+    "back": "Retour",
+    "demoBanner": "Démo : seuils issus de règles non validées. En production, seules les règles validées s'appliquent.",
+    "loading": "Chargement…",
+    "errorTitle": "Un problème est survenu",
+    "errorHint": "Les relevés déjà saisis sont conservés sur l'appareil.",
+    "retry": "Réessayer"
+  },
+  "status": {
+    "done": "Fait",
+    "todo": "À faire",
+    "alert": "Hors seuil"
+  },
+  "sync": {
+    "notConnected": "Pas encore relié au serveur · {{count}} en attente sur l'appareil",
+    "allSaved": "Pas encore relié au serveur · tout est enregistré sur l'appareil"
+  },
+  "today": {
+    "title": "Aujourd'hui",
+    "establishment": "{{name}} · démo",
+    "user": "{{name}} · changer",
+    "progress": "{{done}} sur {{total}} relevés faits",
+    "alerts_one": "{{count}} hors seuil",
+    "alerts_other": "{{count}} hors seuil",
+    "temperatures": "Températures",
+    "empty": "Aucun équipement. Ajoute tes frigos dans les réglages.",
+    "todoDetail": "Relevé à faire",
+    "doneDetail": "{{value}} °C · {{time}}",
+    "alertDetail": "{{value}} °C · action à faire"
+  },
+  "reading": {
+    "range": "Seuil : {{range}}",
+    "validate": "Valider le relevé",
+    "sign": "Changer le signe",
+    "delete": "Effacer",
+    "enterValue": "Saisis la température",
+    "invalid": "Valeur impossible : vérifie la saisie."
+  },
+  "corrective": {
+    "question": "Qu'est-ce que tu fais ?",
+    "moved_products": "Produits déplacés dans un autre frigo",
+    "door_closed_recheck": "Porte refermée, nouveau relevé dans 30 min",
+    "products_discarded": "Produits jetés",
+    "notified_manager": "Je préviens le responsable",
+    "comment": "Commentaire (facultatif)",
+    "save": "Enregistrer l'action",
+    "chooseOne": "Choisis une action"
+  }
+}
